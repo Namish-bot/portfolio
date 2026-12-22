@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --ground: #f3f3ec;
+  --ink: #2a3012;
+  --accent: #4f5a24;
+  --on-accent: #ffffff;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--ground);
+  transition: background-color 0.6s;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: color 0.4s;
+  overflow-x: clip;
+}
+
+/* The width axis is the display voice: wide and heavy, set tight. */
+.display {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+/* Masked line reveal. Pure CSS, so it plays before hydration and needs no JS. */
+.line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0;
+  padding-block: 0.06em 0.16em;
+  margin-block: -0.06em -0.16em;
+}
+.line > span {
+  display: block;
+  animation: rise 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 0.11s);
+}
+@keyframes rise {
+  from { transform: translateY(118%) rotate(3deg); transform-origin: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line > span { animation: none; }
+}
+
+/* Hidden only once the custom cursor is really running. */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
