@@ -16,7 +16,7 @@ type Pose = {
 
 /** One pose per formation. Tune the choreography here. */
 const poses: Pose[] = [
-  { camera: [0, 0.3, 9],      wide: [0.255, 0],   tall: [0, 0.16],  turn: [-0.5, 0.45, 0.1],  size: 0.93 },
+  { camera: [0, 0.3, 9],      wide: [0.255, 0],   tall: [0, 0.2],   turn: [-0.5, 0.45, 0.1],  size: 0.93 },
   { camera: [-1.6, -1.2, 8],  wide: [0.2, 0],     tall: [0, 0.16],  turn: [-0.45, -0.3, 0.08], size: 0.8 },
   { camera: [2.2, 4.6, 8],    wide: [0.2, -0.02], tall: [0, 0.24],  turn: [0.22, 0.5, 0],      size: 0.94 },
   { camera: [-0.6, 0.8, 8.5], wide: [0.22, 0],    tall: [0, 0.2],   turn: [-0.35, -0.5, 0],   size: 1 },
@@ -53,7 +53,8 @@ export function Rig({ children }: { children: ReactNode }) {
     tilt.current.y = damp(tilt.current.y, pointer.x * 0.32 * live, 2.6, dt);
 
     const aspect = size.width / size.height;
-    const tall = aspect < 0.95;
+    // Matches the page: below 1024px the text stacks under the sculpture.
+    const tall = aspect < 0.95 || (size.width < 1024 && aspect < 1.5);
     const height = 2 * camera.position.length() * Math.tan((17.5 * Math.PI) / 180);
     const width = height * aspect;
     const from = tall ? a.tall : a.wide;
@@ -73,7 +74,9 @@ export function Rig({ children }: { children: ReactNode }) {
       lerp(a.turn[2], b.turn[2], k),
     );
     // Fit: never wider than its share of the screen.
-    const fit = Math.min(1, (width * (tall ? 0.86 : 0.52)) / 6);
+    const fit = tall
+      ? Math.min((width * 0.86) / 6, (height * 0.42) / 6)
+      : Math.min(1, (width * 0.52) / 6);
     g.scale.setScalar(lerp(a.size, b.size, k) * fit);
   });
 

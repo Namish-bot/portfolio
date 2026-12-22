@@ -35,8 +35,8 @@ export function Hero() {
           <nav className="flex gap-5 sm:gap-8">
             <a href="#about" className="py-2">About</a>
             <a href="#work" className="py-2">Work</a>
-            <a href="#languages" className="py-2 max-sm:hidden">Languages</a>
-            <a href="#competitions" className="py-2 max-sm:hidden">Competitions</a>
+            <a href="#languages" className="py-2 max-md:hidden">Languages</a>
+            <a href="#competitions" className="py-2 max-md:hidden">Competitions</a>
             <a href="#contact" className="py-2">Contact</a>
           </nav>
         </header>
